@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GJC039 site status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e7eeee);--mut:light-dark(#5b6168,#9aa8aa);--rule:light-dark(#dfe3e6,#24323a);--teal:light-dark(#0b5d63,#4fb6bd);--tint:light-dark(#e8f2f2,#132527);--red:light-dark(#b3261e,#ff8a80);--redt:light-dark(#fbeae8,#2d1716);--amb:light-dark(#8a5a00,#f0c060);--ambt:light-dark(#fff4dc,#2a2312)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:14px}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);cursor:pointer}
+button.pri{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0d1416)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.mut{color:var(--mut)}.small{font-size:14px}
+.scroll{overflow-x:auto}
+.ro .own{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="ro">
+
+<style>
+.top{background:var(--teal);color:#fff}
+.top h1{font-size:clamp(30px,5.5vw,50px)}
+.code{font-weight:600;opacity:.85;margin-bottom:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:18px 28px;margin-top:24px}
+.fig b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(26px,4vw,36px);line-height:1.1}
+.fig span{font-size:14px;opacity:.85}
+.strip{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;margin-top:26px}
+.strip div{height:44px;border-radius:4px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:13px;font-weight:600}
+.strip .d{background:#fff;color:#0b5d63}
+.strip .c{background:#ffd27a;color:#3a2600}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:10px;opacity:.9}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.acts button{background:#fff;color:#0b5d63;border-color:#fff;font-weight:600}
+.acts button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+#msg{margin-top:14px}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div class="code">GJC039 - Sham Haralur</div>
+  <h1 id="head">Loading the site record…</h1>
+  <div class="figs" id="figs"></div>
+  <div class="strip" id="strip" aria-label="Stages 1 to 18"></div>
+  <div class="key"><span><i style="background:#fff"></i>Paid and started</span><span><i style="background:#ffd27a"></i>Next stage</span><span><i style="background:rgba(255,255,255,.3)"></i>Upcoming</span></div>
+  <div class="acts own"><button id="share">Message for GJC</button><button id="add" class="ghost">Add pending item</button><button id="lock" class="ghost">Stop editing on this phone</button></div>
+  <div id="msg" class="small"></div>
+  <div id="keyp" style="display:none;margin-top:16px;background:rgba(255,255,255,.12);padding:14px;border-radius:10px">
+   <label for="tok" style="display:block;font-weight:600;margin-bottom:6px">Owner editing key (GitHub token)</label>
+   <input id="tok" type="password" autocomplete="off" style="width:100%;min-height:44px;padding:8px 10px;border-radius:8px;border:0;color:#14161a">
+   <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button id="tokSave" style="background:#fff;color:#0b5d63;border-color:#fff;font-weight:600">Save key on this phone</button><span id="tokMsg" class="small"></span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:12px 10px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--teal)}
+</style>
+<nav><div class="wrap"><a href="#now">Next stage</a><a href="#pending">Pending items</a><a href="#delay">Delay</a><a href="#stages">Stages and payments</a><a href="#dates">Key dates</a><a href="#info">Agreement</a></div></nav>
+
+<style>
+.n3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.card h3{font-size:17px;margin:0 0 8px;color:var(--teal)}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:6px}
+.card.warn{background:var(--ambt);border-color:transparent}
+.card.warn h3{color:var(--amb)}
+</style>
+<section class="band" id="now">
+ <div class="wrap">
+  <h2 id="nh">Next stage</h2>
+  <p class="mut small" id="nsub" style="margin-top:-6px"></p>
+  <div class="n3">
+   <div class="card"><h3>Work GJC must do</h3><ul id="nwork"></ul></div>
+   <div class="card"><h3>Check on site (from the agreement)</h3><ul id="ncheck"></ul></div>
+   <div class="card warn"><h3>Owner's decisions and to-dos</h3><ul id="nme"></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button[aria-pressed=true]{background:var(--teal);color:light-dark(#fff,#0d1416);border-color:var(--teal)}
+#q{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);margin-bottom:14px}
+.grp{font-weight:600;margin:18px 0 6px;color:var(--teal)}
+.item{border-top:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.item .t{font-weight:500}
+.item .m{font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;margin-right:6px}
+.t-open{background:var(--redt);color:var(--red)}.t-done{background:var(--ambt);color:var(--amb)}.t-closed{background:var(--tint);color:var(--teal)}
+.ia{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.ia button{min-height:40px;padding:0 12px;font-size:14px}
+@media(max-width:600px){.item{grid-template-columns:1fr}.ia{justify-content:flex-start}}
+.empty{padding:20px;border:1px dashed var(--rule);border-radius:8px;color:var(--mut)}
+</style>
+<section class="band" id="pending">
+ <div class="wrap">
+  <h2 id="ph">Pending items</h2>
+  <p class="mut small" style="margin-top:-6px">How an item closes: GJC finishes the work and informs the Owner → marked <b>GJC says done</b>. The Owner checks on site → marked <b>Closed</b>. Items not accepted go back to <b>Open</b>.</p>
+  <div class="chips" id="chips"></div>
+  <input id="q" type="search" placeholder="Search items, floor or stage" aria-label="Search">
+  <div id="list"></div>
+ </div>
+</section>
+
+<style>
+#delay{background:var(--tint)}
+.drow{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.dbar{height:20px;background:var(--rule);border-radius:4px;overflow:hidden}
+.dbar i{display:block;height:100%;background:var(--teal)}
+.dbar i.x{background:var(--red)}
+.dbar i.e{background:repeating-linear-gradient(45deg,var(--red) 0 6px,transparent 6px 10px)}
+.drow b{text-align:right}
+</style>
+<section class="band" id="delay">
+ <div class="wrap">
+  <h2 id="dh">Delay by stage</h2>
+  <p class="mut small" style="margin-top:-6px">Days between the planned start (end of the stage before) and the day the stage was paid and started. Striped = expected.</p>
+  <div id="bars"></div>
+ </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:500}
+td.n{text-align:right;white-space:nowrap}
+tr.cur td{background:var(--ambt)}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--tint)}
+.tot{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:16px}
+.tot b{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:26px;display:block}
+</style>
+<section class="band" id="stages">
+ <div class="wrap">
+  <h2>Stages and payments</h2>
+  <p class="mut small" style="margin-top:-6px">Tap a stage to see its full work list.</p>
+  <table class="stack"><thead><tr><th>Stage</th><th>Planned start</th><th>Started</th><th>Late by</th><th>Amount</th><th>Paid on</th><th>Notes</th></tr></thead><tbody id="stb"></tbody></table>
+  <div class="tot" id="tot"></div>
+ </div>
+</section>
+
+<style>
+.date{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:1px solid var(--rule);align-items:start}
+.date.past{color:var(--mut)}
+.date b{font-weight:600}
+</style>
+<section class="band" id="dates">
+ <div class="wrap">
+  <h2>Key dates</h2>
+  <div id="dl"></div>
+  <p class="own"><button id="addd">Add a date</button></p>
+ </div>
+</section>
+<style>
+#info{background:var(--tint)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px 28px}
+.cols h3{font-size:17px;margin:0 0 8px;color:var(--teal)}
+ul{padding-left:20px}
+li{margin-bottom:6px}
+details{border-top:1px solid var(--rule);background:var(--bg);border-radius:8px;margin-bottom:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;gap:8px}
+summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--teal)}
+details[open] summary::after{content:"–"}
+details > div{padding-bottom:14px}
+.sc{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:20px}
+.sc.y{background:var(--tint);color:var(--teal)}.sc.n{background:var(--ambt);color:var(--amb)}
+.req td:last-child{white-space:nowrap}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;margin-bottom:22px}
+.big b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+</style>
+<section class="band" id="info">
+ <div class="wrap">
+  <h2>Agreement summary</h2>
+  <p class="mut small" style="margin-top:-6px">From the GJC 039 agreement signed 29 Apr 2026 (customised plan) and GJC's requirements sheet.</p>
+  <div class="big">
+   <div><b>₹1,45,80,000</b><span class="mut small">contract value incl. GST</span></div>
+   <div><b>7,200 sq ft</b><span class="mut small">slab area billed at ₹2,025 per sq ft (₹2,100 before discount)</span></div>
+   <div><b>11 months</b><span class="mut small">from signing, to 31 Mar 2027 (Clause XVI)</span></div>
+   <div><b>1 year</b><span class="mut small">builder's warranty on structural defects after handover</span></div>
+  </div>
+
+  <details open><summary>Timeline, delay and quality terms</summary><div><ul>
+   <li><b>Delay penalty (Clause XVI):</b> if GJC delays the work without a valid reason while the Owner pays on time, GJC pays a penalty for each day or month beyond 11 months, at a rate agreed by both sides.</li>
+   <li><b>Valid excuses for GJC (Clause IV):</b> acts of God, stormy weather, late payment by the Owner, extra work asked by the Owner, utility or government delays. All stage payments so far have been made on time, at the start of each stage.</li>
+   <li><b>Price lock:</b> material price changes were GJC's cost for the first 5 months (to about 29 Sep 2026). After that, changes above ₹5 per unit are borne by the Owner, on written notice.</li>
+   <li><b>Stage checklist:</b> GJC must give a work checklist at each stage, and the Owner signs it before the next stage starts.</li>
+   <li><b>CCTV:</b> GJC must fit a site camera at its own cost with a live link on the Owner's phone (Clause XII c).</li>
+   <li><b>Site changes:</b> only valid if written in the official WhatsApp group.</li>
+   <li><b>Cracks:</b> mesh must go over any wall groove with more than 2 electrical pipes, and fibre mesh over all column joints, before plastering.</li>
+   <li><b>Final payment:</b> due within a month of completion. Small punch-list items alone do not hold back the final payment (Clause XII).</li>
+   <li><b>Billing area:</b> 7,200 sq ft is an estimate. The slab area is measured at the final bill; anything above 7,200 sq ft is charged at the rate.</li>
+   <li><b>Subcontracting</b> needs the Owner's written permission. Material stays at GJC's risk until handover. GJC holds labour and third-party liability.</li>
+  </ul></div></details>
+
+  <details><summary>Owner's scope (paid or arranged by the Owner)</summary><div><ul>
+   <li>Plan approval, temporary power (6 kW) and water at the Owner's cost, borewell.</li>
+   <li>Earth filling or shifting extra soil, debris removal, labour shed space.</li>
+   <li>Tarpaulin cover for neighbours and any repainting of their walls.</li>
+   <li>Safety grills for balconies, utility and other areas.</li>
+   <li>Electrical fittings (lights, fans). GJC gives wiring, switches with plates and holders only.</li>
+   <li>Panel board, earthing material, meter connection, lift earthing, lift bulkhead lights and lift electrical pipe.</li>
+   <li>Interiors, POP and interior electrical work.</li>
+   <li>Extra cost items: UPS wiring, CCTV and wifi wiring, gas bank and copper piping, wall cladding outside kitchens and bathrooms, elevation extras (ACP, glass, wood, cladding), separate water lines and meters for each flat, continuous curing, excavation in water or loose soil.</li>
+  </ul></div></details>
+
+  <details><summary>Structure</summary><div><ul>
+   <li>Steel: Indus, 2.5 to 3 kg per sq ft. Cut lintels over openings.</li>
+   <li>Blocks: AVS double punch, 6" outer walls (₹42), 4" inner walls (₹32).</li>
+   <li>Cement: Birla Super 53 grade for concrete; Coromandel or Ramco 43 grade for walls and plaster.</li>
+   <li>Sand: M-sand for blocks, C-sand for concrete, P-sand for plaster.</li>
+   <li>Ceiling height: rental flats 9'6" clear (10' finished); owner's flat 10' clear (10'6" finished); 4th floor 10'6".</li>
+   <li>Slab thickness: 6" ground floor, 5½" others.</li>
+   <li>Plinth 2 ft above road level; two rows of size stone on the outer boundary; anti-termite at foundation.</li>
+   <li>Parapet: 4" blocks up to 3 ft with a 4" RCC top. Compound wall: 4" blocks, 4 ft high.</li>
+   <li>Sump 12,000 litres (RCC 6"), with a cover in the parking area. Rainwater harvesting up to 6 ft.</li>
+  </ul></div></details>
+
+  <details><summary>Kitchen and bathrooms</summary><div><div class="cols">
+   <div><h3>Owner's flat</h3><ul>
+    <li>Kitchen wall tiles up to the slab (requirements sheet; agreement says 7 ft above counter), ₹42 per sq ft. Utility walls 5 ft, ₹40. Pooja walls ₹42.</li>
+    <li>Granite counter up to ₹190 per sq ft, with granite skirting.</li>
+    <li>Faucet up to ₹3,000 (Jaguar, Hindware, Cera). Sink ₹2,500. Utility sink ₹2,000 + tap ₹1,500.</li>
+    <li>Points: water purifier, chimney, fridge, geyser.</li>
+    <li>Bathrooms: tiles up to the roof ₹42, anti-skid floor ₹42, fittings ₹25,000 MRP each (2 bathrooms), Jaguar or equal.</li>
+   </ul></div>
+   <div><h3>Rental flats</h3><ul>
+    <li>Kitchen wall tiles 2 ft above counter, ₹30. Granite up to ₹190. Faucet up to ₹2,000, sink ₹2,000. 8 kitchens.</li>
+    <li>Points: water purifier, exhaust fan, fridge.</li>
+    <li>Bathrooms: wall tiles 7 ft ₹30, anti-skid floor ₹30, fittings ₹16,000 MRP each (11 bathrooms), Sonet, Cera or equal.</li>
+    <li>Kitchen fittings base price ₹4,500 for all flats (requirements sheet).</li>
+    <li>All bathrooms: epoxy in tile joints; Dr. Fixit liquid waterproofing only.</li>
+   </ul></div>
+  </div></div></details>
+
+  <details><summary>Doors and windows</summary><div><ul>
+   <li>Owner main door: teak frame 4"×6", 3'6"×7', teak door with Europa smart lock, ₹40,000. Pooja door: teak, ₹15,000. PU polish on both.</li>
+   <li>Rental main doors: sal wood frame, 3'×7', laminated door ₹4,000 with Godrej lock.</li>
+   <li>Inner doors: red sal frames, laminated flush doors ₹3,500 with fittings.</li>
+   <li>Bathroom and utility doors: WPC, up to ₹4,500 (rental) and ₹5,000 (owner).</li>
+   <li>Windows: 3-track UPVC ₹400 per sq ft. MS grills with enamel paint: ₹150 per sq ft owner, ₹120 per sq ft rental.</li>
+   <li>Terrace: MS door; MS ladder to tank room ₹7,000.</li>
+   <li>Door count, rental floors 1–3: 8 main, 10 bedroom, 8 utility, 10 bathroom, 1 balcony. Owner floor: 1 main, 1 pooja, 3 bedroom, 2 balcony, 1 utility, 2 bathroom. Ground: security room and its bathroom.</li>
+  </ul></div></details>
+
+  <details><summary>Flooring, staircase and railings</summary><div><ul>
+   <li>Owner flat: smart marble tiles ₹110 per sq ft in all rooms; balcony and passage granite ₹110; balcony walls up to 5 ft ₹30; study room epoxy floor.</li>
+   <li>Rental flats: vitrified ₹42; balcony and passage anti-skid ₹35.</li>
+   <li>Parking: anti-skid ₹45. Ramp with chappadi stone.</li>
+   <li>Staircase: granite ₹80, edge polished. The requirements sheet says anti-skid Lapotra tiles on all stairs and the owner's balcony. Settle which one before Stage 15.</li>
+   <li>Railings: SS ₹700 per sq ft (1½ ft wall + 1½ ft rail); front balcony SS with glass.</li>
+   <li>Gate: MS, ₹500 per sq ft, 5 ft × 12 ft. A full-height gate is extra.</li>
+  </ul></div></details>
+
+  <details><summary>Painting, electrical and plumbing</summary><div><ul>
+   <li>Inside: 2 coats Birla putty, 1 primer, 2 coats Asian emulsion. Outside: Asian primer + 2 coats Apex. Brand change costs extra.</li>
+   <li>Wires: Finolex or Anchor fireproof. Switches: Anchor Penta or GM Cuba.</li>
+   <li>Pipes: Ashirvad or Supreme CPVC and PVC.</li>
+   <li>Overhead tank: Sintex double layer 3,000 litres. 4-layer tank with auto pump is extra.</li>
+   <li>Water lines: one direct line to the owner's flat, one common line for all rental flats.</li>
+   <li>EV charging: point for the owner in parking; pipeline only for rentals. Solar line: owner's flat only.</li>
+   <li>Lift: civil work only.</li>
+   <li>Cloth stands 2, washing stone 1, MS drying brackets in all utilities.</li>
+  </ul></div></details>
+
+  <details><summary>Electrical points per room</summary><div><ul>
+   <li>Living and dining: 3 lights, 2 fans, 4 × 5A, 1 × 15A, TV, DTH, internet, CCTV.</li>
+   <li>Bedroom: 2 lights (1 two-way), 3 × 5A, 1 × 15A for AC (owner only), 1 fan, TV, DTH, CCTV.</li>
+   <li>Kitchen: 2 lights, 3 × 5A, 2 × 15A, exhaust, chimney, water purifier.</li>
+   <li>Toilet: 2 lights, 1 × 5A, 1 × 15A, exhaust, geyser.</li>
+   <li>Balcony: 2 lights.</li>
+  </ul></div></details>
+
+  <details><summary>Owner's requests and GJC's replies (requirements sheet)</summary><div><table class="req"><tbody id="reqb"></tbody></table></div></details>
+
+  <details><summary>Contacts and references</summary><div><ul>
+   <li>Grand Jyothi Construction Pvt Ltd, 96/1, 3rd Floor, SLV Towers, 31st Cross, Jayanagar 7th Block. Sadanandam P (MD and CEO), Roshan. Office 080-41303666, 99010 37272.</li>
+   <li>Site engineer report: Shyam sir (21 Dec 2026 report).</li>
+   <li>BESCOM temporary connection: LT-7, 6 kW three-phase, sub-division S11. Application ID 2815401174, SR ID S11TPK21206. Meter put in 16 May 2026. A second SR ID is still not closed.</li>
+   <li>Electrical contractor for the connection: Chandra Electricals, HSR Layout.</li>
+  </ul></div></details>
+ </div>
+</section>
+
+<style>
+dialog{border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);padding:20px;width:min(520px,calc(100vw - 24px));max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 12px;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:24px}
+dialog label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+dialog input,dialog select,dialog textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+dialog textarea{min-height:90px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlgb{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
+.dlgb .del{margin-right:auto;color:var(--red)}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 6px 6px 16px;border-radius:10px;display:none;align-items:center;gap:12px;z-index:9;max-width:calc(100vw - 24px)}
+#toast button{background:transparent;color:inherit;border-color:transparent;font-weight:700}
+</style>
+<dialog id="dItem"><form id="fItem" method="dialog">
+ <h3 id="diT">Pending item</h3>
+ <label for="iT">What is pending</label><input id="iT" required>
+ <div class="row2"><div><label for="iS">Stage</label><input id="iS" placeholder="e.g. 10"></div><div><label for="iF">Floor / place</label><input id="iF" placeholder="e.g. 2nd floor"></div></div>
+ <div class="row2"><div><label for="iW">Who acts</label><select id="iW"><option value="gjc">GJC</option><option value="me">Me (decision)</option></select></div><div><label for="iSt">Status</label><select id="iSt"><option value="open">Open</option><option value="done">GJC says done</option><option value="closed">Closed</option></select></div></div>
+ <label for="iN">Notes</label><textarea id="iN"></textarea>
+ <div class="dlgb"><button type="button" class="del" id="iDel">Delete</button><button type="button" id="iCan">Cancel</button><button class="pri" id="iSave">Save</button></div>
+</form></dialog>
+
+<dialog id="dStage"><form id="fStage" method="dialog">
+ <h3 id="dsT">Stage</h3>
+ <div class="small" id="sWork"></div>
+ <label for="sNm">Work in this stage</label><input id="sNm">
+ <div class="row2"><div><label for="sPs">Planned start</label><input id="sPs" type="date"></div><div><label for="sPe">Planned end</label><input id="sPe" type="date"></div></div>
+ <div class="row2"><div><label for="sSt">Actually started</label><input id="sSt" type="date"></div><div><label for="sEx">Expected start</label><input id="sEx" type="date"></div></div>
+ <div class="row2"><div><label for="sAm">Amount (₹)</label><input id="sAm" type="number" inputmode="numeric"></div><div><label for="sPd">Paid on</label><input id="sPd" type="date"></div></div>
+ <label for="sSr">Paid from</label><input id="sSr" placeholder="e.g. BOI loan">
+ <label for="sNo">Notes</label><textarea id="sNo"></textarea>
+ <div class="dlgb"><button type="button" id="sCan">Close</button><button class="pri own">Save</button></div>
+</form></dialog>
+
+<dialog id="dDate"><form id="fDate" method="dialog">
+ <h3>Key date</h3>
+ <label for="kD">Date</label><input id="kD" type="date" required>
+ <label for="kT">What</label><input id="kT" required>
+ <label for="kN">Notes</label><input id="kN">
+ <div class="dlgb"><button type="button" class="del" id="kDel">Delete</button><button type="button" id="kCan">Cancel</button><button class="pri">Save</button></div>
+</form></dialog>
+
+<dialog id="dShare">
+ <h3>Message for GJC</h3>
+ <p class="small mut" style="margin-top:-6px">Copy and paste into WhatsApp.</p>
+ <textarea id="shT" style="min-height:300px;font-size:14px"></textarea>
+ <div class="dlgb"><button type="button" id="shC">Close</button><button type="button" class="pri" id="shCp">Copy</button></div>
+</dialog>
+
+<div id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Undo</button></div>
+
+<script>
+{
+const $=s=>document.getElementById(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const days=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const fd=s=>s?pd(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'—';
+const lakh=n=>n?'₹'+(n/1e5).toFixed(2).replace(/\.?0+$/,'')+'L':'—';
+const HAND='2027-03-31';
+const WORK={1:['Earth work','PCC under footings','Footing steel and concrete','Columns up to plinth','Soil filling to plinth bottom'],
+2:['Two rows of size stone around the boundary','Plinth beam steel, shuttering and concrete','Rainwater harvesting'],
+3:['Sump (blocks, shuttering, steel, RCC)','Backfill to plinth level and watering','4" PCC overall','Columns rising','Ground floor walls'],
+4:['Ground floor roof beams and slab: shuttering, steel, concrete','7 days curing','Shuttering removed after 10–12 days'],
+5:['Columns to 1st floor level','Walls','Door frames','Cut lintels','Block work to ceiling'],
+6:['1st floor slab: shuttering, steel, concrete','Slab and wall curing','Shuttering removed after 10–12 days'],
+7:['Columns to 2nd floor level','Walls','Cut lintels','Block work to ceiling'],
+8:['2nd floor slab: shuttering, steel, concrete','Slab and wall curing','Shuttering removed after 10–12 days'],
+9:['Columns to 3rd floor level','Walls','Cut lintels','Block work to ceiling'],
+10:['3rd floor slab: shuttering, steel, concrete','Electrical grooves and metal boxes','Inside plastering starts','Curing; shuttering removed after 10–12 days'],
+11:['Columns to 4th floor level','Walls','Cut lintels','Block work to ceiling'],
+12:['4th floor slab: shuttering, steel, concrete','Plumbing grooves and pipes','Parapet wall with RCC top','Staircase room and lift work','Curing; shuttering removed after 10–12 days'],
+13:['Inside plastering','Outside plastering starts','Kitchen granite','Kitchen wall tiles','Toilet waterproofing','Toilet wall tiles'],
+14:['Outside plastering','Front elevation (civil work)','Terrace waterproofing','Floor tiling','Inside putty 2 coats','Inside paint 1 coat'],
+15:['Staircase granite','Outside plumbing','Electrical cabling and fittings','Outside painting','SS railings','SS gate'],
+16:['Inside paint 2 coats','Overall painting','Plumbing at overhead tank and inside','Doors and fittings','Windows','Plumbing fittings','Electrical fittings','Floor tiling and staircase granite completed'],
+17:['Final coat of paint','Acid wash of the whole building','Parking ramp, steps and compound wall','All plumbing and electrical with fittings','Other civil work'],
+18:['Handover of the finished building']};
+const CHECK={13:['Mesh over grooves with more than 2 pipes, and fibre mesh on all column joints, before plastering','P-sand for plaster','Owner kitchen and bathroom tiles up to the slab (₹42); rental kitchen 2 ft above counter (₹30); rental bathroom 7 ft (₹30); owner utility 5 ft (₹40)','Kitchen granite up to ₹190 per sq ft with granite skirting','Toilet waterproofing with Dr. Fixit liquid only; epoxy in bathroom tile joints','Wall tiles only in kitchens and bathrooms; staircase, passage and balcony cladding is extra'],
+14:['Elevation is civil work only; front balcony SS railing with glass at ₹700 per sq ft','Terrace waterproofing with Dr. Fixit liquid','Owner floor smart marble ₹110; rental vitrified ₹42; balcony anti-skid ₹35; parking anti-skid ₹45','Study room epoxy floor','2 coats Birla putty'],
+15:['Staircase granite ₹80 edge polished (or anti-skid Lapotra per requirements sheet)','SS railing ₹700 per sq ft: 1½ ft wall + 1½ ft rail','MS gate 5 ft × 12 ft at ₹500 per sq ft','Outside: Asian primer + 2 coats Apex','Finolex or Anchor fireproof wires; Anchor Penta or GM Cuba switches'],
+16:['Owner teak main door with Europa smart lock (₹40,000), teak pooja door (₹15,000), PU polish','Flush doors ₹3,500; rental main doors ₹4,000 with Godrej lock','UPVC 3-track windows ₹400 per sq ft; MS grills ₹150 owner / ₹120 rental','Bath fittings ₹25,000 owner (2), ₹16,000 rental (11)','Inside: 1 primer + 2 coats Asian emulsion'],
+17:['Compound wall 4" blocks, 4 ft high','Parking ramp with chappadi stone; sump cover','Sintex double layer 3,000 litre tank','2 cloth stands, 1 washing stone, MS drying brackets in all utilities','MS ladder to tank room'],
+18:['Slab area measured for the final bill (above 7,200 sq ft is charged)','All snag items closed','Site cleared of debris and surplus material','1-year structural warranty starts at handover; supplier warranties in the Owner\'s name']};
+const ME={13:['Select kitchen and bathroom tiles, granite and kitchen fittings (GJC to share options in advance)','Decide on separate water lines and meters per flat (extra cost, settled at plumbing)','Owner signs the Stage 12 checklist once the pending items above are closed'],
+14:['Select floor tiles for all flats','Confirm elevation design and any paid extras in writing'],
+15:['Settle staircase finish: granite or anti-skid Lapotra','Select gate and railing design; full-height gate is extra','Safety grills for balconies and utilities (Owner\'s scope)'],
+16:['Electrical fittings (Owner\'s scope)','Panel board, earthing and meter work (Owner\'s scope)','Confirm door and window hardware'],
+17:['BESCOM permanent connection and lift electrical work (Owner\'s scope)'],
+18:['Joint walkthrough of every flat with the snag list','Final slab area measurement agreed by both sides']};
+const REQ=[['M-sand for blocks, C-sand for concrete, P-sand for plaster','Given'],['Plinth 2 ft above ground','Given'],['12,000 litre sump','Given'],['4th floor ceiling 10\'6"','Given'],['Owner kitchen and bathrooms full-height tiles','Up to slab'],['Drying hangers in all utilities','2 ft MS angle, 6 holes'],['Anti-skid Lapotra tiles on stairs and owner balcony','Given'],['Full-height main gate','Extra'],['Parking full-height thin safety grills','Extra'],['Owner study room epoxy floor','Given'],['Owner main door, split teak','Extra'],['EV charging point per flat in parking','Owner only'],['Lift provision','Civil work only'],['QCon blocks','Not given'],['Solar points for all flats','Extra'],['Exterior paint Ultima','Extra'],['Epoxy in all bathroom tile joints','Given'],['Granite skirting on kitchen walls','Given'],['Kitchen fittings base price ₹4,500, all flats','Given'],['4-layer overhead tank with auto pump','Extra']];
+let RO=true,S={stages:[],items:[],dates:[]},got={},filt='open',undo=null,tTimer=0,editId=null,stageId=null,dateId=null;
+
+const lateOf=s=>s.start?days(s.planStart,s.start):s.exp?days(s.planStart,s.exp):(today()>s.planStart?days(s.planStart,today()):0);
+function calc(){
+ const st=[...S.stages].sort((a,b)=>a.no-b.no);
+ const started=st.filter(s=>s.start);
+ const last=started[started.length-1];
+ const next=st.find(s=>!s.start);
+ const basis=next&&next.exp?next:last;
+ const late=basis?Math.max(0,lateOf(basis)):0;
+ const hd=pd(HAND);hd.setDate(hd.getDate()+late);
+ const open=S.items.filter(i=>i.st!=='closed');
+ return {st,last,next,late,handExp:ds(hd),open};
+}
+
+function render(){
+ if(!got.stages||!got.items||!got.dates)return;
+ const c=calc();
+ $('head').textContent=c.st.length?`Stage ${c.last?c.last.no:0} of 18 under way, about ${Math.round(c.late/30)} months behind`:'No stages recorded yet';
+ const fig=[[c.late+' days','behind plan'],[fd(c.handExp),'handover at this pace (plan 31 Mar 2027)'],[String(c.open.length),'items not closed'],[c.next?`${lakh(c.next.amt)}`:'—',c.next?`stage ${c.next.no} payment, expected ${fd(c.next.exp||c.next.planStart)}`:'all stages paid']];
+ $('figs').innerHTML=fig.map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+ $('strip').innerHTML=Array.from({length:18},(_,i)=>{const s=c.st.find(x=>x.no===i+1);const k=s&&s.start?'d':(c.next&&c.next.no===i+1?'c':'');return `<div class="${k}" title="Stage ${i+1}">${i+1}</div>`}).join('');
+ renderItems();renderDelay(c);renderStages(c);renderDates();renderNow(c);
+}
+const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+function renderNow(c){
+ const s=c.next;if(!s){$('nh').textContent='All stages paid';return}
+ $('nh').textContent=`Stage ${s.no}: ${lakh(s.amt)} at start`;
+ $('nsub').textContent=`Planned ${fd(s.planStart)} to ${fd(s.planEnd)}`+(s.exp?`, now expected to start ${fd(s.exp)}`:'');
+ $('nwork').innerHTML=li(WORK[s.no]||[]);
+ $('ncheck').innerHTML=li(CHECK[s.no]||['Nothing special in the agreement for this stage']);
+ const mine=S.items.filter(i=>i.who==='me'&&i.st!=='closed').map(i=>i.t);
+ $('nme').innerHTML=li([...mine,...(ME[s.no]||[])]);
+}
+
+const ST={open:['Open','t-open'],done:['GJC says done','t-done'],closed:['Closed','t-closed']};
+function renderItems(){
+ const n={open:0,done:0,closed:0};S.items.forEach(i=>n[i.st]=(n[i.st]||0)+1);
+ const ch=[['open','Open',n.open],['done','GJC says done',n.done],['closed','Closed',n.closed],['all','All',S.items.length]];
+ $('chips').innerHTML=ch.map(x=>`<button data-f="${x[0]}" aria-pressed="${filt===x[0]}">${x[1]} (${x[2]})</button>`).join('');
+ $('ph').textContent=`Pending items: ${n.open} open, ${n.done} waiting for the Owner's check`;
+ const q=$('q').value.trim().toLowerCase();
+ let L=S.items.filter(i=>(filt==='all'||i.st===filt)&&(!q||[i.t,i.stage,i.floor,i.note].join(' ').toLowerCase().includes(q)));
+ if(!L.length){$('list').innerHTML=`<div class="empty">${S.items.length?'Nothing here for this filter.':'No pending items yet. Tap “Add pending item” to start the list.'}</div>`;return}
+ const g={};L.forEach(i=>{const k=i.who==='me'?'Decisions for me':(i.stage?'Stage '+i.stage:'No stage');(g[k]=g[k]||[]).push(i)});
+ const keys=Object.keys(g).sort((a,b)=>(a.startsWith('Dec')?1:0)-(b.startsWith('Dec')?1:0)||a.localeCompare(b,undefined,{numeric:true}));
+ $('list').innerHTML=keys.map(k=>`<div class="grp">${esc(k)}</div>`+g[k].sort((a,b)=>(a.ord||0)-(b.ord||0)).map(i=>{
+  const sub=[i.floor,i.st==='done'&&i.doneOn?'GJC done '+fd(i.doneOn):'',i.st==='closed'&&i.closedOn?'closed '+fd(i.closedOn):'',i.added?'added '+fd(i.added):''].filter(Boolean).join(' · ');
+  const b=i.st==='open'?`<button data-a="done" data-id="${esc(i.id)}">${i.who==='me'?'Decided':'GJC says done'}</button>`:i.st==='done'?`<button data-a="open" data-id="${esc(i.id)}">Not done</button><button class="pri" data-a="closed" data-id="${esc(i.id)}">Accept &amp; close</button>`:`<button data-a="open" data-id="${esc(i.id)}">Reopen</button>`;
+  return `<div class="item"><div><span class="tag ${ST[i.st][1]}">${ST[i.st][0]}</span><span class="t">${esc(i.t)}</span><div class="m">${esc(sub)}</div>${i.note?`<div class="m">${esc(i.note)}</div>`:''}</div><div class="ia own">${b}<button data-a="edit" data-id="${esc(i.id)}">Edit</button></div></div>`}).join('')).join('');
+}
+
+function renderDelay(c){
+ const rows=c.st.filter(s=>s.start||s.exp);
+ const mx=Math.max(30,...rows.map(lateOf));
+ $('dh').textContent=c.late?`Delay grew to ${c.late} days`:'Delay by stage';
+ $('bars').innerHTML=rows.map(s=>{const d=Math.max(0,lateOf(s));const k=s.start?(d>=30?'x':''):'e';return `<div class="drow"><span>Stage ${s.no}</span><div class="dbar"><i class="${k}" style="width:${Math.max(1,d/mx*100)}%"></i></div><b>${d} days</b></div>`}).join('')||'<div class="empty">No stage dates yet.</div>';
+}
+
+function renderStages(c){
+ $('stb').innerHTML=c.st.map(s=>{const l=lateOf(s);const cur=c.next&&c.next.no===s.no;return `<tr class="click${cur?' cur':''}" data-s="${esc(s.id)}" tabindex="0"><td><b>${s.no}</b>${s.name?' · '+esc(s.name):''}</td><td>${fd(s.planStart)}</td><td>${s.start?fd(s.start):s.exp?'Expected '+fd(s.exp):'—'}</td><td class="n">${s.start||s.exp||today()>s.planStart?l+' days':''}</td><td class="n">${lakh(s.amt)}</td><td>${s.payDate?fd(s.payDate)+(s.src?' · '+esc(s.src):''):''}</td><td>${esc(s.note||'')}</td></tr>`}).join('');
+ const paid=c.st.filter(s=>s.payDate).reduce((a,s)=>a+(+s.amt||0),0),due=c.st.filter(s=>!s.payDate).reduce((a,s)=>a+(+s.amt||0),0);
+ $('tot').innerHTML=`<div><b>${lakh(paid)}</b><span class="mut small">paid so far</span></div><div><b>${lakh(due)}</b><span class="mut small">still to pay</span></div><div><b>${lakh(paid+due)}</b><span class="mut small">all 18 stages</span></div>`;
+}
+
+function renderDates(){
+ const t=today();
+ const L=[...S.dates].sort((a,b)=>a.d.localeCompare(b.d));
+ $('dl').innerHTML=L.map(x=>`<div class="date${x.d<t?' past':''}"><b>${fd(x.d)}</b><div>${esc(x.t)}${x.note?`<div class="small mut">${esc(x.note)}</div>`:''}</div><button class="own" data-k="${esc(x.id)}">Edit</button></div>`).join('')||'<div class="empty">No dates yet.</div>';
+}
+
+/* saving */
+function toast(m,u){undo=u||null;$('tMsg').textContent=m;$('tUndo').style.display=u?'':'none';$('toast').style.display='flex';clearTimeout(tTimer);tTimer=setTimeout(()=>$('toast').style.display='none',6000)}
+const API='https://api.github.com/repos/meetshyamsundar-ops/Apps/contents/gjc039/data.json';
+let tok=null,sha=null,busy=false;
+try{tok=localStorage.getItem('gjc039_tok')}catch(e){}
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const enc=t=>{const u=new TextEncoder().encode(t);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const hdr=()=>{const h={Accept:'application/vnd.github+json'};if(tok)h.Authorization='Bearer '+tok;return h};
+function apply(j){S={stages:j.stages||[],items:j.items||[],dates:j.dates||[]};S.updated=j.updated||'';got={stages:1,items:1,dates:1};render();
+ $('msg').textContent=S.updated?'Last updated '+new Date(S.updated).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):''}
+async function load(){
+ try{const r=await fetch(API+'?t='+Date.now(),{headers:hdr(),cache:'no-store'});if(!r.ok)throw new Error(r.status);const o=await r.json();sha=o.sha;apply(JSON.parse(dec(o.content)));return true}
+ catch(e){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});apply(await r.json());return true}catch(e2){$('head').textContent='Could not load the site status. Check your connection and open the link again.';return false}}
+}
+const snap=()=>JSON.parse(JSON.stringify({stages:S.stages,items:S.items,dates:S.dates,updated:S.updated}));
+async function save(next,msg,isUndo){
+ if(!tok||busy)return false;busy=true;const prev=snap();
+ next.updated=new Date().toISOString();
+ try{
+  const r=await fetch(API,{method:'PUT',headers:{...hdr(),'Content-Type':'application/json'},body:JSON.stringify({message:'GJC039: '+msg,content:enc(JSON.stringify(next,null,1)),sha})});
+  if(r.status===409||r.status===422){busy=false;await load();toast('The page had changed. It is reloaded; please try again.');return false}
+  if(r.status===401||r.status===403){busy=false;toast('The editing key was refused. Check the key.');return false}
+  if(!r.ok)throw new Error(r.status);
+  const o=await r.json();sha=o.content.sha;apply(next);busy=false;
+  toast(msg,isUndo?null:()=>save(prev,'Undone',true));return true;
+ }catch(e){busy=false;toast('Could not save. Check your connection.');return false}
+}
+function put(col,id,data,msg){
+ const next=snap();const L=next[col];const i=L.findIndex(x=>x.id===id);
+ if(data){const row={id,...data};if(i>=0)L[i]=row;else L.push(row)}else if(i>=0)L.splice(i,1);
+ return save(next,msg||'Saved');
+}
+const strip=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>k!=='id'&&v!==undefined));
+
+/* item actions */
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;renderItems()}});
+$('q').addEventListener('input',renderItems);
+$('list').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const i=S.items.find(x=>x.id===b.dataset.id);if(!i)return;
+ if(b.dataset.a==='edit')return openItem(i);
+ const st=b.dataset.a,n=strip(i);n.st=st;
+ if(st==='done')n.doneOn=today();
+ if(st==='closed')n.closedOn=today();
+ if(st==='open'){delete n.closedOn;if(i.st==='done')delete n.doneOn}
+ put('items',i.id,n,st==='closed'?'Closed':st==='done'?'Marked as done by GJC':'Reopened');
+});
+function openItem(i){
+ editId=i?i.id:null;$('diT').textContent=i?'Edit item':'New pending item';
+ $('iT').value=i?i.t:'';$('iS').value=i?i.stage||'':'';$('iF').value=i?i.floor||'':'';$('iW').value=i?i.who||'gjc':'gjc';$('iSt').value=i?i.st:'open';$('iN').value=i?i.note||'':'';
+ $('iDel').style.display=i?'':'none';$('iDel').textContent='Delete';$('dItem').showModal();
+}
+$('add').addEventListener('click',()=>{if(!RO)openItem(null)});
+$('iCan').addEventListener('click',()=>$('dItem').close());
+$('iDel').addEventListener('click',()=>{const b=$('iDel');if(b.textContent==='Delete'){b.textContent='Tap again to delete';return}$('dItem').close();put('items',editId,null,'Deleted')});
+$('fItem').addEventListener('submit',e=>{
+ e.preventDefault();const t=$('iT').value.trim();if(!t)return;
+ const old=editId?S.items.find(x=>x.id===editId):null;
+ const n=old?strip(old):{added:today(),ord:Date.now()};
+ Object.assign(n,{t,stage:$('iS').value.trim(),floor:$('iF').value.trim(),who:$('iW').value,note:$('iN').value.trim()});
+ const st=$('iSt').value;if(st!==n.st){if(st==='done')n.doneOn=n.doneOn||today();if(st==='closed')n.closedOn=today()}n.st=st;
+ const id=editId||('i'+Date.now().toString(36));
+ $('dItem').close();put('items',id,n,old?'Saved':'Added');
+});
+
+/* stage edit */
+function openStage(id){
+ const s=S.stages.find(x=>x.id===id);if(!s)return;stageId=id;
+ $('dsT').textContent='Stage '+s.no;$('sWork').innerHTML='<ul>'+li(WORK[s.no]||[])+'</ul>';$('sNm').value=s.name||'';$('sPs').value=s.planStart||'';$('sPe').value=s.planEnd||'';$('sSt').value=s.start||'';$('sEx').value=s.exp||'';$('sAm').value=s.amt||'';$('sPd').value=s.payDate||'';$('sSr').value=s.src||'';$('sNo').value=s.note||'';
+ $('fStage').querySelectorAll('input,textarea').forEach(e=>e.disabled=RO);
+ $('dStage').showModal();
+}
+$('stb').addEventListener('click',e=>{const r=e.target.closest('tr[data-s]');if(r)openStage(r.dataset.s)});
+$('stb').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('tr[data-s]');if(r)openStage(r.dataset.s)}});
+$('sCan').addEventListener('click',()=>$('dStage').close());
+$('fStage').addEventListener('submit',e=>{
+ e.preventDefault();if(RO)return;const s=S.stages.find(x=>x.id===stageId);if(!s)return;
+ const n=strip(s);Object.assign(n,{name:$('sNm').value.trim(),planStart:$('sPs').value||s.planStart,planEnd:$('sPe').value,start:$('sSt').value,exp:$('sEx').value,amt:+$('sAm').value||0,payDate:$('sPd').value,src:$('sSr').value.trim(),note:$('sNo').value.trim()});
+ $('dStage').close();put('stages',stageId,n,'Stage '+s.no+' saved');
+});
+
+/* dates */
+function openDate(x){dateId=x?x.id:null;$('kD').value=x?x.d:'';$('kT').value=x?x.t:'';$('kN').value=x?x.note||'':'';$('kDel').style.display=x?'':'none';$('kDel').textContent='Delete';$('dDate').showModal()}
+$('addd').addEventListener('click',()=>{if(!RO)openDate(null)});
+$('dl').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)openDate(S.dates.find(x=>x.id===b.dataset.k))});
+$('kCan').addEventListener('click',()=>$('dDate').close());
+$('kDel').addEventListener('click',()=>{const b=$('kDel');if(b.textContent==='Delete'){b.textContent='Tap again to delete';return}$('dDate').close();put('dates',dateId,null,'Deleted')});
+$('fDate').addEventListener('submit',e=>{e.preventDefault();const d=$('kD').value,t=$('kT').value.trim();if(!d||!t)return;$('dDate').close();put('dates',dateId||('d'+Date.now().toString(36)),{d,t,note:$('kN').value.trim()},'Saved')});
+
+/* share */
+$('share').addEventListener('click',()=>{
+ if(!got.items)return;const c=calc();
+ const open=S.items.filter(i=>i.st==='open'&&i.who!=='me');
+ const g={};open.forEach(i=>{const k=i.stage?'Stage '+i.stage:'Other';(g[k]=g[k]||[]).push(i)});
+ let n=0;
+ const lines=['*GJC039 - Sham Haralur: site update '+fd(today())+'*','',`Delay now: about ${c.late} days behind the agreed plan.`,`At this pace, handover moves from 31 Mar 2027 to about ${fd(c.handExp)}.`,'',`*Pending items (${open.length})*`];
+ Object.keys(g).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(k=>{lines.push('',k+':');g[k].forEach(i=>lines.push(`${++n}. ${i.floor?i.floor+' – ':''}${i.t}`))});
+ lines.push('','Live status: '+location.href.split('#')[0]);
+ lines.push('','Please complete these within the current stage timeline and let me know as each one is done, so I can check and close it.','','Thank you.');
+ $('shT').value=lines.join('\n');$('dShare').showModal();
+});
+$('shC').addEventListener('click',()=>$('dShare').close());
+$('shCp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('shT').value);$('shCp').textContent='Copied'}catch(e){$('shT').select();$('shCp').textContent='Select all and copy'}setTimeout(()=>$('shCp').textContent='Copy',2500)});
+$('tUndo').addEventListener('click',()=>{$('toast').style.display='none';if(undo)undo()});
+
+/* load */
+async function boot(){
+ RO=!tok;document.body.classList.toggle('ro',RO);
+ if(location.hash==='#owner'&&!tok)$('keyp').style.display='block';
+ await load();
+}
+$('tokSave').addEventListener('click',async()=>{
+ const t=$('tok').value.trim();if(!t)return;$('tokMsg').textContent='Checking…';
+ try{const r=await fetch(API,{headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+t},cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
+  tok=t;try{localStorage.setItem('gjc039_tok',t)}catch(e){}
+  $('tok').value='';$('keyp').style.display='none';RO=false;document.body.classList.remove('ro');sha=(await r.json()).sha;toast('Editing turned on for this phone');
+ }catch(e){$('tokMsg').textContent='That key did not work. Check it has Contents read and write on the Apps repo.'}
+});
+$('lock').addEventListener('click',()=>{try{localStorage.removeItem('gjc039_tok')}catch(e){}tok=null;RO=true;document.body.classList.add('ro');toast('Editing turned off on this phone')});
+setInterval(()=>{if(!busy&&!document.querySelector('dialog[open]'))load()},120000);
+$('reqb').innerHTML=REQ.map(r=>`<tr><td>${esc(r[0])}</td><td><span class="sc ${/Extra|Not/.test(r[1])?'n':'y'}">${esc(r[1])}</span></td></tr>`).join('');
+boot();
+}
+</script>
+</body>
+</html>
