@@ -585,6 +585,18 @@ $('tokSave').addEventListener('click',async()=>{
 });
 $('lock').addEventListener('click',()=>{try{localStorage.removeItem('gjc039_tok')}catch(e){}tok=null;RO=true;document.body.classList.add('ro');toast('Editing turned off on this phone')});
 setInterval(()=>{if(!busy&&!document.querySelector('dialog[open]'))load()},120000);
+
+/* visit alert */
+(()=>{try{
+ const q=new URLSearchParams(location.search),by=(q.get('by')||'').toLowerCase();
+ if(by==='owner'){localStorage.setItem('gjc039_noalert','1');return}
+ if(localStorage.getItem('gjc039_noalert')||tok||sessionStorage.getItem('gjc039_seen'))return;
+ sessionStorage.setItem('gjc039_seen','1');
+ const NM={sada:'Sadanandam',roshan:'Roshan'},who=NM[by]||(by?by:'Someone');
+ const ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android phone':/Windows/.test(ua)?'Windows computer':/Mac/.test(ua)?'Mac':'device';
+ const t=new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+ fetch('https://ntfy.sh/shamsite-08ef2056ef?title='+encodeURIComponent(who+' opened the site page'),{method:'POST',mode:'no-cors',body:`${t} · ${dev}`}).catch(()=>{});
+}catch(e){}})();
 $('reqb').innerHTML=REQ.map(r=>`<tr><td>${esc(r[0])}</td><td><span class="sc ${/Extra|Not/.test(r[1])?'n':'y'}">${esc(r[1])}</span></td></tr>`).join('');
 boot();
 }
