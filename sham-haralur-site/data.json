@@ -17,10 +17,11 @@
    "floor": "2nd floor",
    "note": "",
    "ord": 2,
-   "st": "open",
+   "st": "done",
    "stage": "10",
-   "t": "RO water point correction (follow Sada's video)",
-   "who": "gjc"
+   "t": "RO water point correction, 2nd house (follow Sada's video)",
+   "who": "gjc",
+   "doneOn": "2026-12-30"
   },
   {
    "id": "i03",
@@ -356,5 +357,5 @@
    "t": "Handover date in the agreement"
   }
  ],
- "updated": "2026-12-29T13:05:00.000Z"
+ "updated": "2026-12-30T14:15:00.000Z"
 }
